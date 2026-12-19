@@ -34848,7 +34848,11 @@ function yv(e) {
                 })]
             }), (0, z.jsxs)(`div`, {
                 className: `m7-driver`,
-                children: [(0, z.jsxs)(`div`, {
+                children: [e.carPhoto ? (0, z.jsx)(`img`, {
+                    className: `m7-car-thumb`,
+                    src: e.carPhoto,
+                    alt: ``
+                }) : null, (0, z.jsxs)(`div`, {
                     className: `m7-car`,
                     children: [(0, z.jsx)(`small`, {
                         children: s
@@ -44228,6 +44232,7 @@ function aE() {
                 demo: V.demoBadge,
                 recordLabel: V.record,
                 selectedCar: Zv(l.selectedCar).name,
+                carPhoto: xw[l.selectedCar],
                 balance: py(_),
                 record: rE(Ke),
                 mode: j,
