@@ -1,29 +1,4 @@
 // Offline game rules: editor test-drive changes gameplay, not account authorization.
-// Real-world list prices in US dollars (rounded). A police escape pays roughly
-// $40k-$250k, so entry cars take one or two runs and hypercars are long-term goals.
-export const CAR_PRICES = Object.freeze({
-  "mustang-rtr": 0,
-  m2: 68000,
-  "m4-competition": 86000,
-  demon: 95000,
-  "m8-competition": 140000,
-  urus: 262000,
-  "huracan-evo": 265000,
-  svj: 520000,
-  revuelto: 610000,
-  valhalla: 1050000,
-  huayra: 1400000,
-  laferrari: 1420000,
-  chiron: 3000000,
-  jesko: 3000000,
-  "utopia-roadster": 3400000,
-  valkyrie: 3500000,
-  "chiron-ss300": 3900000,
-  veneno: 4500000,
-  tourbillon: 4600000,
-  "voiture-noire": 12500000,
-});
-
 export function isEditorTestDrive({ hostname, embedded, referrer }) {
   if (!embedded) return false;
   const host = hostname.toLowerCase();

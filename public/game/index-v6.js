@@ -1,4 +1,4 @@
-import { CAR_PRICES, isEditorTestDrive, purchaseCar } from "./access-rules.js";
+import { isEditorTestDrive, purchaseCar } from "./access-rules.js";
 import { advanceCommittedLane, chooseNpcLane, createTrafficAdvisor, isLaneSafe } from "./npc-ai-core-v1.js";
 
 const __vite__mapDeps = (i, m = __vite__mapDeps, d = (m.f || (m.f = ["game/render3d-v4.js", "game/car-paint-v4.js", "game/models3d-v4.js"]))) => i.map(i => d[i]);
@@ -35159,25 +35159,25 @@ var qv = .2,
         id: `urus`,
         name: `Lamborghini Urus SE 2025`,
         brand: `lamborghini`,
-        price: 262e3,
+        price: 18e5,
         sound: `revuelto`
     }, {
         id: `veneno`,
         name: `Lamborghini Veneno 2013`,
         brand: `lamborghini`,
-        price: 45e5,
+        price: 7e6,
         sound: `revuelto`
     }, {
         id: `valhalla`,
         name: `Aston Martin Valhalla 2026`,
         brand: `aston-martin`,
-        price: 105e4,
+        price: 32e5,
         sound: `revuelto`
     }, {
         id: `valkyrie`,
         name: `Aston Martin Valkyrie`,
         brand: `aston-martin`,
-        price: 35e5,
+        price: 55e5,
         sound: `revuelto`
     }, {
         id: `laferrari`,
@@ -35252,7 +35252,6 @@ var qv = .2,
         price: 14e5,
         sound: `revuelto`
     }],
-    catalogPrices = Xv.forEach(car => { car.price = CAR_PRICES[car.id] ?? car.price; }),
     Zv = e => Xv.find(t => t.id === e),
     Qv = e => Xv.some(t => t.id === e),
     $v = e => Zv(e).price,

@@ -2082,7 +2082,7 @@ var lr = {
     },
     valhalla: {
         lamp: /^AMAT_Light1$/,
-        tail: /^ALight_Trans_Mat$/
+        tail: /$^/
     },
     valkyrie: {
         lamp: /2020LightA_Material\d*$/,
@@ -2099,7 +2099,25 @@ function ur(e, t) {
     let n = lr[e];
     return n ? n.brake?.test(t) ? `brake` : n.tail.test(t) ? `tail` : n.lamp.test(t) ? `lamp` : null : null
 }
-var dr = new Set([`svj`, `mustang-rtr`, `m2`, `revuelto`]);
+var dr = new Set([`svj`, `mustang-rtr`, `m2`, `revuelto`, `urus`, `veneno`, `valhalla`, `valkyrie`]);
+// Cars whose lamp atlas mixes LEDs, lenses and dark housings: only the bright
+// texels emit, so the lamp reads as LED strips instead of one glowing block.
+var ledLamps = {
+    urus: [.35, .7],
+    veneno: [.3, .65],
+    valhalla: [.35, .7],
+    valkyrie: [.12, .4]
+};
+
+function ledMask(e, t, [n, r]) {
+    e.onBeforeCompile = i => {
+        i.fragmentShader = i.fragmentShader.replace(`#include <emissivemap_fragment>`, `#ifdef USE_EMISSIVEMAP
+	vec4 emissiveColor = texture2D( emissiveMap, vEmissiveMapUv );
+	float ledPeak = max( emissiveColor.r, max( emissiveColor.g, emissiveColor.b ) );
+	totalEmissiveRadiance *= ${t === `head` ? `emissiveColor.rgb * ` : ``}smoothstep( ${n.toFixed(3)}, ${r.toFixed(3)}, ledPeak );
+#endif`)
+    }, e.customProgramCacheKey = () => `led-${t}-${n}-${r}`
+}
 
 function fr(e, t, n = !1) {
     return {
@@ -3493,9 +3511,10 @@ var Qr = {
                     head: [new P, new P],
                     tail: [new P, new P]
                 },
+                led = ledLamps[this.playerKey],
                 a = (e, t) => {
                     let n = e.clone();
-                    return n.emissive = new j(t === `head` ? 16774376 : 16714242), t !== `head` && n.map && !n.emissiveMap && (n.emissiveMap = n.map), t === `head` && (n.emissiveMap = null, this.playerKey === `svj` && (n.map = null, n.alphaMap = null, n.transparent = !1, n.opacity = 1, n.alphaTest = 0, n.color.set(2763824), n.polygonOffset = !0, n.polygonOffsetFactor = -8, n.polygonOffsetUnits = -40)), this.playerKey === `svj` && t !== `head` && n.color.multiplyScalar(.12), n.toneMapped = t === `head`, n.emissiveIntensity = 0, (t === `head` ? this.playerHead : t === `tail` ? this.playerTail : this.playerBrakeOnly).push(n), n
+                    return led && (n.emissiveMap = e.emissiveMap ?? e.map, n.emissiveMap && ledMask(n, t, led)), n.emissive = new j(t === `head` ? 16774376 : 16714242), t !== `head` && n.map && !n.emissiveMap && (n.emissiveMap = n.map), t === `head` && !led && (n.emissiveMap = null, this.playerKey === `svj` && (n.map = null, n.alphaMap = null, n.transparent = !1, n.opacity = 1, n.alphaTest = 0, n.color.set(2763824), n.polygonOffset = !0, n.polygonOffsetFactor = -8, n.polygonOffsetUnits = -40)), this.playerKey === `svj` && t !== `head` && n.color.multiplyScalar(.12), n.toneMapped = t === `head`, n.emissiveIntensity = 0, (t === `head` ? this.playerHead : t === `tail` ? this.playerTail : this.playerBrakeOnly).push(n), n
                 },
                 o = new _;
             for (let {
